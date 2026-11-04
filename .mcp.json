@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "solidcraft": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\SolidCraft\\solidcraft-cli.exe",
+      "args": ["mcp", "--allow-path", "D:\\robot"]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "_about": "SolidCraft batch steps that rebuild pet_robot (verified headless 2026-11-03, before the crest step hung). World: Z up, front = -Y, head axis = servo shaft at X=Y=0. Run each stage as one `batch` call.",
+  "stage1_base": [
+    {"command": "solid.cylinder", "params": {"radius": 44, "height": 46.5, "operation": "new", "name": "BaseBlank", "body_name": "Base"}},
+    {"command": "solid.fillet", "params": {"edges": [[44, 0, 0]], "radius": 4, "name": "BaseBottomRound"}},
+    {"command": "solid.fillet", "params": {"edges": [[44, 0, 46.5]], "radius": 2, "name": "BaseTopRound"}},
+    {"command": "solid.cylinder", "params": {"radius": 41, "height": 44.5, "base": [0, 0, 3], "operation": "cut", "targets": ["Base"], "name": "BaseHollow"}},
+    {"command": "solid.cylinder", "params": {"radius": 41, "height": 3, "base": [0, 0, 40.5], "operation": "join", "targets": ["Base"], "name": "LidLedge"}},
+    {"command": "solid.cylinder", "params": {"radius": 38, "height": 3.2, "base": [0, 0, 40.4], "operation": "cut", "targets": ["Base"], "name": "LidLedgeBore"}},
+    {"command": "solid.box", "params": {"length": 7.5, "width": 21, "height": 29, "center": [-14.25, -0.25, 17.5], "operation": "join", "targets": ["Base"], "name": "ServoPillarL"}},
+    {"command": "solid.box", "params": {"length": 7, "width": 21, "height": 29, "center": [34.5, -0.25, 17.5], "operation": "join", "targets": ["Base"], "name": "ServoPillarR"}},
+    {"command": "solid.cylinder", "params": {"diameter": 3.2, "height": 12, "base": [-14, 4.75, 20.5], "operation": "cut", "targets": ["Base"], "name": "ServoScrew1"}},
+    {"command": "solid.cylinder", "params": {"diameter": 3.2, "height": 12, "base": [-14, -5.25, 20.5], "operation": "cut", "targets": ["Base"], "name": "ServoScrew2"}},
+    {"command": "solid.cylinder", "params": {"diameter": 3.2, "height": 12, "base": [34.5, 4.75, 20.5], "operation": "cut", "targets": ["Base"], "name": "ServoScrew3"}},
+    {"command": "solid.cylinder", "params": {"diameter": 3.2, "height": 12, "base": [34.5, -5.25, 20.5], "operation": "cut", "targets": ["Base"], "name": "ServoScrew4"}},
+    {"command": "solid.box", "params": {"length": 9, "width": 10, "height": 9, "corner": [-18.75, -5.5, 3], "operation": "cut", "targets": ["Base"], "name": "ServoCableNotch"}},
+    {"command": "solid.cylinder", "params": {"diameter": 8, "height": 10, "base": [0, 37, 12], "axis": "Y", "operation": "cut", "targets": ["Base"], "name": "PowerCableHole"}}
+  ],
+  "stage2_lid": [
+    {"command": "solid.cylinder", "params": {"radius": 40.7, "height": 3, "base": [0, 0, 43.5], "operation": "new", "name": "LidPlate", "body_name": "Lid"}},
+    {"command": "solid.cylinder", "params": {"radius": 31.5, "height": 3, "base": [0, 0, 46.5], "operation": "join", "targets": ["Lid"], "name": "NeckCollar"}},
+    {"command": "solid.cylinder", "params": {"radius": 28.5, "height": 3.2, "base": [0, 0, 46.5], "operation": "cut", "targets": ["Lid"], "name": "NeckCollarBore"}},
+    {"command": "solid.cylinder", "params": {"radius": 16, "height": 4, "base": [0, 0, 43], "operation": "cut", "targets": ["Lid"], "name": "ServoShaftHole"}}
+  ],
+  "stage3_head_shell": [
+    {"command": "sketch.create", "params": {"plane": {"origin": [0, 0, 80.8], "x_dir": [1, 0, 0], "y_dir": [0, 0, 1]}, "name": "EggOuterSketch"}},
+    {"command": "sketch.arc.center_point", "params": {"center": [0, 0], "start": [0, -40], "end": [40, 0]}},
+    {"command": "sketch.arc.center_point", "params": {"center": [-40, 0], "start": [40, 0], "end": [16.5685425, 56.5685425]}},
+    {"command": "sketch.arc.center_point", "params": {"center": [0, 40], "start": [16.5685425, 56.5685425], "end": [0, 63.4314575]}},
+    {"command": "sketch.line", "params": {"points": [[0, 63.4314575], [0, -40]]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.revolve", "params": {"sketch": "EggOuterSketch", "axis": "y", "operation": "new", "name": "EggOuter", "body_name": "Head"}},
+    {"command": "sketch.create", "params": {"plane": {"origin": [0, 0, 80.8], "x_dir": [1, 0, 0], "y_dir": [0, 0, 1]}, "name": "EggInnerSketch"}},
+    {"command": "sketch.arc.center_point", "params": {"center": [0, 0], "start": [0, -37.5], "end": [37.5, 0]}},
+    {"command": "sketch.arc.center_point", "params": {"center": [-40, 0], "start": [37.5, 0], "end": [14.8007755, 54.8007755]}},
+    {"command": "sketch.arc.center_point", "params": {"center": [0, 40], "start": [14.8007755, 54.8007755], "end": [0, 60.9314575]}},
+    {"command": "sketch.line", "params": {"points": [[0, 60.9314575], [0, -37.5]]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.revolve", "params": {"sketch": "EggInnerSketch", "axis": "y", "operation": "cut", "targets": ["Head"], "name": "EggCavity"}},
+    {"command": "solid.box", "params": {"length": 100, "width": 100, "height": 21.6, "center": [0, 0, 40], "operation": "cut", "targets": ["Head"], "name": "HeadFlatBottom"}},
+    {"command": "solid.cylinder", "params": {"radius": 24, "height": 3, "base": [0, 0, 50.8], "operation": "join", "targets": ["Head"], "name": "HeadFloor"}}
+  ],
+  "stage4_face_and_holes": [
+    {"command": "solid.cylinder", "params": {"diameter": 62.4, "height": 20.6, "base": [0, -40, 80.8], "axis": "Y", "operation": "cut", "targets": ["Head"], "name": "FaceOpening"}},
+    {"command": "solid.cylinder", "params": {"diameter": 62, "height": 13, "base": [0, -33, 80.8], "axis": "Y", "operation": "new", "name": "FaceBezel", "body_name": "Bezel"}},
+    {"command": "solid.cylinder", "params": {"diameter": 33, "height": 4.1, "base": [0, -35, 80.8], "axis": "Y", "operation": "cut", "targets": ["Bezel"], "name": "DisplayWindow"}},
+    {"command": "solid.cylinder", "params": {"diameter": 36.4, "height": 0.8, "base": [0, -31, 80.8], "axis": "Y", "operation": "cut", "targets": ["Bezel"], "name": "GlassPocket"}},
+    {"command": "solid.cylinder", "params": {"diameter": 58.6, "height": 11, "base": [0, -30.2, 80.8], "axis": "Y", "operation": "cut", "targets": ["Bezel"], "name": "DisplayPCBPocket"}},
+    {"command": "solid.cylinder", "params": {"diameter": 9, "height": 15, "base": [0, -40, 116.8], "axis": "Y", "operation": "cut", "targets": ["Head"], "name": "CameraHole"}},
+    {"command": "solid.cylinder", "params": {"diameter": 8, "height": 5, "base": [0, 0, 50], "operation": "cut", "targets": ["Head"], "name": "HornScrewAccess"}},
+    {"command": "solid.cylinder", "params": {"diameter": 2.2, "height": 5, "base": [7.5, -0.3, 50], "operation": "cut", "targets": ["Head"], "name": "HornHole1"}},
+    {"command": "solid.cylinder", "params": {"diameter": 2.2, "height": 5, "base": [-7.5, 0.3, 50], "operation": "cut", "targets": ["Head"], "name": "HornHole2"}},
+    {"command": "solid.cylinder", "params": {"diameter": 2.2, "height": 5, "base": [-0.3, -7.5, 50], "operation": "cut", "targets": ["Head"], "name": "HornHole3"}},
+    {"command": "solid.cylinder", "params": {"diameter": 2.2, "height": 5, "base": [0.3, 7.5, 50], "operation": "cut", "targets": ["Head"], "name": "HornHole4"}},
+    {"command": "solid.cylinder", "params": {"diameter": 6, "height": 5, "base": [0, 13.5, 50], "operation": "cut", "targets": ["Head"], "name": "HeadCableHole"}}
+  ],
+  "stage5_esp32_posts": [
+    {"command": "solid.box", "params": {"length": 4, "width": 6, "height": 37.5, "center": [13.5, -18, 72.05], "operation": "new", "name": "CamPostR", "body_name": "CamPostR"}},
+    {"command": "solid.box", "params": {"length": 4, "width": 6, "height": 37.5, "center": [-13.5, -18, 72.05], "operation": "new", "name": "CamPostL", "body_name": "CamPostL"}},
+    {"command": "solid.box", "params": {"length": 3, "width": 1.4, "height": 6.6, "corner": [11, -19.2, 84.7], "operation": "cut", "targets": ["CamPostR"], "name": "CamSlotR"}},
+    {"command": "solid.box", "params": {"length": 3, "width": 1.4, "height": 6.6, "corner": [-14, -19.2, 84.7], "operation": "cut", "targets": ["CamPostL"], "name": "CamSlotL"}},
+    {"command": "solid.combine", "params": {"target": "Head", "tools": ["CamPostR", "CamPostL"], "operation": "join"}}
+  ],
+  "stage6_rear_hatch": [
+    {"command": "solid.cylinder", "params": {"diameter": 47.6, "height": 50, "base": [0, 0, 84.8], "axis": "Y", "operation": "new", "name": "HatchBlank", "body_name": "Hatch"}},
+    {"command": "solid.revolve", "params": {"sketch": "EggOuterSketch", "axis": "y", "operation": "intersect", "targets": ["Hatch"], "name": "HatchOuter"}},
+    {"command": "solid.revolve", "params": {"sketch": "EggInnerSketch", "axis": "y", "operation": "cut", "targets": ["Hatch"], "name": "HatchInner"}},
+    {"command": "solid.cylinder", "params": {"diameter": 48, "height": 50, "base": [0, 0, 84.8], "axis": "Y", "operation": "cut", "targets": ["Head"], "name": "RearOpening"}},
+    {"command": "sketch.create", "params": {"plane": {"origin": [0, 0, 80.8], "x_dir": [1, 0, 0], "y_dir": [0, 0, 1]}, "name": "EggMidSketch"}},
+    {"command": "sketch.arc.center_point", "params": {"center": [0, 0], "start": [0, -38.5], "end": [38.5, 0]}},
+    {"command": "sketch.arc.center_point", "params": {"center": [-40, 0], "start": [38.5, 0], "end": [15.5078784, 55.5078784]}},
+    {"command": "sketch.arc.center_point", "params": {"center": [0, 40], "start": [15.5078784, 55.5078784], "end": [0, 61.9314575]}},
+    {"command": "sketch.line", "params": {"points": [[0, 61.9314575], [0, -38.5]]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "sketch.create", "params": {"plane": {"origin": [0, 24, 84.8], "x_dir": [0, 0, 1], "y_dir": [1, 0, 0]}, "name": "HatchLipSketch"}},
+    {"command": "sketch.circle.center", "params": {"center": [0, 0], "radius": 23.6}},
+    {"command": "sketch.circle.center", "params": {"center": [0, 0], "radius": 21.8}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"sketch": "HatchLipSketch", "distance": 20, "operation": "new", "name": "HatchLip", "body_name": "HatchLip"}},
+    {"command": "solid.revolve", "params": {"sketch": "EggMidSketch", "axis": "y", "operation": "intersect", "targets": ["HatchLip"], "name": "HatchLipTrim"}},
+    {"command": "solid.combine", "params": {"target": "Hatch", "tools": ["HatchLip"], "operation": "join"}}
+  ],
+  "stage7_components_for_fit_check": [
+    {"command": "file.insert_step", "params": {"path": "D:\\robot\\components\\MG996R_circle.stp", "name": "MG996R", "matrix": [0, 0, 1, 10.25, 1, 0, 0, -0.25, 0, 1, 0, 6]}},
+    {"command": "file.insert_step", "params": {"path": "D:\\robot\\components\\ER-TFTM1.28-1.STEP", "name": "Display_GC9A01", "matrix": [-1, 0, 0, 0, 0, -1, 0, -29.45, 0, 0, 1, 80.8]}},
+    {"command": "file.insert_step", "params": {"path": "D:\\robot\\components\\ESP32-CAM.step", "name": "ESP32_CAM", "names": "product", "matrix": [1, 0, 0, 0, 0, 0, -1, -18.04, 0, 1, 0, 104.92]}}
+  ]
+}
