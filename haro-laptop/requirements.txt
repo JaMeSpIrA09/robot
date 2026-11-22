@@ -1,0 +1,5 @@
+opencv-python>=4.8
+pygame>=2.5
+numpy
+sounddevice
+pyserial

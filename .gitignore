@@ -1,0 +1,7 @@
+
+# โค้ด Haro: สภาพแวดล้อม ไฟล์ build และข้อมูลการใช้งาน
+.venv/
+.pio/
+__pycache__/
+haro-laptop/data/
+.DS_Store
